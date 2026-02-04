@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Developer Portfolio | Web Development & Projects</title>
+    <meta name="description" content="Explore my professional web development portfolio showcasing HTML5, CSS3, and JavaScript projects. View my skills, completed projects, and contact me for collaboration opportunities.">
+    <meta name="keywords" content="web developer, portfolio, HTML, CSS, JavaScript, web development, frontend development">
+    <meta name="author" content="Your Name">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Professional Developer Portfolio">
+    <meta property="og:description" content="Explore my web development projects and professional experience in HTML, CSS, and JavaScript.">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://yourwebsite.com">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header role="banner">
+        <nav role="navigation" aria-label="Main Navigation">
+            <button class="hamburger" id="hamburger-menu" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about-me">About Me</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- About Me Section -->
+    <section id="about-me" role="region" aria-labelledby="about-heading">
+        <h2 id="about-heading">About Me</h2>
+        <p>I'm a passionate web developer with expertise in HTML, CSS, and JavaScript. I love creating intuitive and responsive user interfaces that provide excellent user experiences. With a strong foundation in web fundamentals, I'm committed to continuous learning and building projects that make a difference.</p>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" role="region" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">My Projects</h2>
+        
+        <!-- Project Filter Buttons -->
+        <div class="filter-buttons" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn active" data-filter="all" aria-pressed="true">All Projects</button>
+            <button class="filter-btn" data-filter="frontend" aria-pressed="false">Frontend</button>
+            <button class="filter-btn" data-filter="fullstack" aria-pressed="false">Full Stack</button>
+            <button class="filter-btn" data-filter="tools" aria-pressed="false">Tools & Apps</button>
+        </div>
+
+        <!-- Projects Container -->
+        <div class="projects-container">
+            <article class="project-card" data-category="frontend">
+                <figure>
+                    <img class="project-image" src="portfolio-project.jpg" alt="Portfolio Website project screenshot showing responsive design and navigation menu" width="300" height="200">
+                    <h3>Portfolio Website</h3>
+                    <figcaption>A responsive portfolio showcasing my skills and projects</figcaption>
+                </figure>
+                <p>This project demonstrates my ability to create modern, responsive websites using HTML5, CSS3, and JavaScript. Features include a navigation menu, smooth scrolling, and a contact form.</p>
+            </article>
+
+            <article class="project-card" data-category="fullstack">
+                <figure>
+                    <img class="project-image" src="weather-app.jpg" alt="Weather App interface displaying real-time temperature, forecast, and location information" width="300" height="200">
+                    <h3>Weather App</h3>
+                    <figcaption>A real-time weather application using APIs</figcaption>
+                </figure>
+                <p>Built with vanilla JavaScript and a weather API, this app displays current weather conditions, forecasts, and location-based data. It features a clean UI and error handling.</p>
+            </article>
+
+            <article class="project-card" data-category="tools">
+                <figure>
+                    <img class="project-image" src="todo-app.jpg" alt="Todo List Application showing task items with checkboxes and delete buttons" width="300" height="200">
+                    <h3>Todo List Application</h3>
+                    <figcaption>A task management application with local storage</figcaption>
+                </figure>
+                <p>A functional todo app that allows users to add, delete, and mark tasks as complete. Data persists using browser local storage, providing a seamless user experience.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-labelledby="lightbox-title" aria-hidden="true">
+        <div class="lightbox-content">
+            <button class="lightbox-close" aria-label="Close lightbox" type="button">&times;</button>
+            <img id="lightbox-image" src="" alt="" class="lightbox-image">
+            <div class="lightbox-info">
+                <h3 id="lightbox-title"></h3>
+                <p id="lightbox-description"></p>
+            </div>
+            <div class="lightbox-nav">
+                <button id="lightbox-prev" aria-label="Previous image" type="button">❮ Previous</button>
+                <button id="lightbox-next" aria-label="Next image" type="button">Next ❯</button>
+            </div>
+        </div>
+        <div class="lightbox-backdrop"></div>
+    </div>
+
+    <!-- Skills Section -->
+    <section id="skills" role="region" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <ul>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li>Responsive Design</li>
+            <li>Web Accessibility (WCAG)</li>
+            <li>Git & Version Control</li>
+            <li>API Integration</li>
+            <li>Problem Solving</li>
+        </ul>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" role="region" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact Me</h2>
+        <form id="contact-form" role="form" aria-label="Contact form" novalidate>
+            <!-- Form Status Message -->
+            <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+
+            <!-- Name Field -->
+            <div class="form-group">
+                <label for="name">Name: <span class="required" aria-label="required">*</span></label>
+                <input type="text" id="name" name="name" required aria-required="true" placeholder="Enter your full name">
+                <span class="error-message" id="name-error" role="alert"></span>
+                <span class="success-message" id="name-success">✓ Name is valid</span>
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group">
+                <label for="email">Email: <span class="required" aria-label="required">*</span></label>
+                <input type="email" id="email" name="email" required aria-required="true" placeholder="your.email@example.com">
+                <span class="error-message" id="email-error" role="alert"></span>
+                <span class="success-message" id="email-success">✓ Email is valid</span>
+            </div>
+
+            <!-- Subject Field -->
+            <div class="form-group">
+                <label for="subject">Subject: <span class="required" aria-label="required">*</span></label>
+                <input type="text" id="subject" name="subject" required aria-required="true" placeholder="What is this about?">
+                <span class="error-message" id="subject-error" role="alert"></span>
+                <span class="success-message" id="subject-success">✓ Subject is valid</span>
+            </div>
+
+            <!-- Message Field -->
+            <div class="form-group">
+                <label for="message">Message: <span class="required" aria-label="required">*</span></label>
+                <textarea id="message" name="message" rows="5" required aria-required="true" placeholder="Please enter your message here (minimum 10 characters)"></textarea>
+                <div class="message-info">
+                    <span id="message-count">0</span>/500 characters
+                </div>
+                <span class="error-message" id="message-error" role="alert"></span>
+                <span class="success-message" id="message-success">✓ Message is valid</span>
+            </div>
+
+            <button type="submit" aria-label="Submit the contact form message">Send Message</button>
+        </form>
+    </section>
+
+    <footer role="contentinfo">
+        <p>&copy; 2026 My Developer Portfolio. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
